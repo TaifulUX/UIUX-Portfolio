@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Taiful Haque Anan — UI/UX Designer. An interactive 3D city portfolio: SaaS platforms, web apps and mobile products.">
+<title>Taiful Haque Anan · City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div class="tilt t" aria-hidden="true"></div><div class="tilt b" aria-hidden="true"></div>
+<div id="loading">Building the city…</div>
+
+<header class="top">
+  <button class="logo" id="home" aria-label="Taiful Haque Anan, back to city overview"><i>TA</i>Taiful Anan</button>
+  <nav aria-label="Sections">
+    <button data-go="work">Work</button><button data-go="about">About</button><button data-go="experience">Experience</button><button data-go="education">Education</button><button data-go="skills">Skills</button><button data-go="testimonials">Testimonials</button><button data-go="contact">Contact</button>
+  </nav>
+</header>
+
+<section class="intro" aria-label="Introduction">
+  <div class="eyebrow">UI/UX Designer · Portfolio</div>
+  <h1>Taiful Haque Anan</h1>
+  <p>I design SaaS platforms, web apps and mobile products. Welcome to my little city: every block here is a part of my story.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button class="cta" data-go="work">See my work</button>
+    <button class="cta alt" data-go="about">About me</button>
+  </div>
+</section>
+
+<div id="tags"></div>
+<div class="clock" id="clock"><span class="dot"></span><span id="clockTxt">Live in Dhaka</span><label class="sr" for="tslider">Preview time of day</label><input id="tslider" type="range" min="0" max="23.99" step="0.05" value="12" title="Drag to preview the city at another time of day"><button id="liveBtn" hidden>Back to live</button></div>
+<div class="hint" id="hint">Click a block to explore the city</div>
+
+<aside class="panel" id="panel" aria-labelledby="ptitle" aria-hidden="true">
+  <div class="phead">
+    <button class="ibtn" id="pback" aria-label="Back" hidden>←</button>
+    <span class="crumb" id="crumb"></span>
+    <button class="ibtn" id="pwide" aria-label="Expand panel" hidden>⤢</button>
+    <button class="ibtn" id="pclose" aria-label="Close and return to city">✕</button>
+  </div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
