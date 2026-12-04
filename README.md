@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35889170/README.md)
+[README.md](https://github.com/user-attachments/files/35889843/README.md)
 # Taiful Haque Anan — 3D City Portfolio
 
 An interactive portfolio for **Taiful Haque Anan, UI/UX Designer**, built as a small low-poly 3D city. Every block in the city is a section of the portfolio: click a building (or use the top menu) and the camera glides there while the content slides in.
@@ -85,6 +85,23 @@ These spots are marked as drafts in the panels:
 - **Live lighting:** the `KF` keyframe table sets the sky, light colour and window glow for each hour. `dhakaHour()` reads the time in `Asia/Dhaka`; change the `timeZone` there to follow another city.
 - **Traffic:** about 34 cars and buses drive the street grid (see `/* traffic */`).
 - **Camera:** `flyTo()` controls the overview framing and the zoom into each section.
+
+## Responsive design
+
+The site adapts to every screen, from small phones to large desktops:
+
+| Screen | Layout |
+|---|---|
+| Large desktop (1600px and up) | Bigger intro card and panel |
+| Desktop | Full top menu, intro card on the left, side panel on the right |
+| Tablet and small laptop (1180px and below) | The top menu collapses into a **Menu** button; the intro card can be hidden |
+| Phone, portrait (700px and below) | Intro card at the bottom, clock under the header, sections open as a **bottom sheet** |
+| Phone, landscape | Compact intro card on the left; sections open as a narrow side panel |
+
+- **Camera fits the free space:** the city is framed in whatever part of the screen isn't covered by the intro card or panel, and re-fits when the screen rotates or resizes.
+- **Touch and mouse:** drag to move around the city, pinch (or scroll) to zoom, tap or click a block to open it.
+- **Safe areas:** notches and home indicators on iPhones and Android phones are respected.
+- **Performance:** on small screens the renderer uses a lower pixel ratio and a smaller shadow map.
 
 ## Accessibility and performance
 
