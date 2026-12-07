@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/35889843/README.md)
+[README.md](https://github.com/user-attachments/files/36005149/README.md)
 # Taiful Haque Anan — 3D City Portfolio
 
 An interactive portfolio for **Taiful Haque Anan, UI/UX Designer**, built as a small low-poly 3D city. Every block in the city is a section of the portfolio: click a building (or use the top menu) and the camera glides there while the content slides in.
@@ -26,6 +26,7 @@ The city lighting follows the **live time in Dhaka**: sunrise, midday, golden su
 ```
 taiful-portfolio-city/
 ├── index.html        # page markup: header, intro card, panel, clock
+├── images/           # case study covers and thumbnails (WebP + JPG fallback)
 ├── css/
 │   └── style.css     # all styles (light UI, panels, labels, tilt-shift blur)
 └── js/
@@ -71,20 +72,48 @@ All the text lives in **`js/content.js`**:
 - `LINKS`: Behance, LinkedIn, Dribbble, résumé PDF and email.
 - `Z`: one entry per section. Change `label` (the floating map label), `crumb` (the small panel heading) and `html` (the panel content).
 
+### Adding project images
+
+Put images in `images/` and reference them from `js/content.js`. For example, MediCare uses:
+
+- `medicare-cover.webp` / `.jpg`: a 1200×800 cover at the top of the case study panel.
+- `medicare-thumb.webp` / `.jpg`: a 240×240 thumbnail on the project card.
+
+Each image is served as WebP with a JPG fallback through `<picture>`. Copy the MediCare markup to add covers for NeduAI and ProHR.
+
 ### Still to fill in
 
 These spots are marked as drafts in the panels:
 
-- **Education:** degree, university and years.
 - **Testimonials:** three quote slots (quote, name, role).
-- **Case studies:** your role, process and results for Medicare, NeduAI and ProHR.
+- **Case studies:** your role, process and results for NeduAI and ProHR, and the timeline and results for MediCare.
 
 ## Customising the city (js/app.js)
 
 - **Sections in 3D:** each place is built in its own commented block (`// EXPERIENCE`, `// EDUCATION`, `// SKILLS`, …) using helpers such as `bld()` (building), `house()`, `tree()`, `lamp()` and `bench()`.
+- **Noir style:** `noirPass()` mutes every material toward cool greys, and the `NOIR_*` colours set the sky, haze and moonlight.
+- **Weather:** the `WX` table sets cloud, rain, snow and dimming for each weather type, and `stepWeather()` animates the particles and snow cover.
+- **Time-of-day presets:** the `#tod` buttons in `index.html` set the preview hours (`data-h`).
 - **Live lighting:** the `KF` keyframe table sets the sky, light colour and window glow for each hour. `dhakaHour()` reads the time in `Asia/Dhaka`; change the `timeZone` there to follow another city.
 - **Traffic:** about 34 cars and buses drive the street grid (see `/* traffic */`).
 - **Camera:** `flyTo()` controls the overview framing and the zoom into each section.
+
+## Weather
+
+The **Theme** item at the end of the top menu holds two pickers (on tablets and phones they sit at the bottom of the Menu list):
+
+- **Time of day:** Live (the real Dhaka time), Morning, Midday, Afternoon, Sunset, Night, Midnight and Dawn. At **Midnight** the city sleeps: every window goes dark, the traffic leaves the streets, and only the street lamps stay on. The live mode does the same from about midnight to 4:30 AM Dhaka time. The clock in the bottom-left corner always shows the real Dhaka time and says "Previewing …" while another time is shown.
+- **City style:** Classic (the sunny toy city) or Noir: a dark, gloomy city with cold moonlight, heavy haze, muted colours, lit windows and street lamps, and searchlights sweeping the sky. Noir pairs well with Rain.
+- **Weather:** Clear, Cloudy, Rain and Snow. It combines with the live Dhaka time, so a rainy night or a snowy sunset both work.
+
+| Weather | What changes |
+|---|---|
+| Clear | Normal sunny lighting |
+| Cloudy | Softer, greyer light and drifting cloud shadows across the city |
+| Rain | Darker sky, falling rain, wet dark roads, headlights on, some windows lit |
+| Snow | Falling snowflakes, and grass, trees, rooftops and pavements turn white |
+
+The visitor's choice is remembered in their browser. To change the default, edit `wxKey` in `js/app.js`.
 
 ## Responsive design
 
