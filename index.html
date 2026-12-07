@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Taiful Haque Anan — UI/UX Designer. An interactive 3D city portfolio: SaaS platforms, web apps and mobile products.">
+<meta name="theme-color" content="#e9e4dc">
+<title>Taiful Haque Anan · City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div class="tilt t" aria-hidden="true"></div><div class="tilt b" aria-hidden="true"></div>
+<div id="loading">Building the city…</div>
+
+<header class="top">
+  <button class="logo" id="home" aria-label="Taiful Haque Anan, back to city overview"><i>TA</i>Taiful Anan</button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true">☰</span> Menu</button>
+  <nav aria-label="Sections" id="menu">
+    <button data-go="work">Work</button><button data-go="experience">Experience</button><button data-go="education">Education</button><button data-go="skills">Skills</button><button data-go="testimonials">Testimonials</button><button data-go="contact">Contact</button><div class="theme" id="theme"><button class="theme-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="wx">Theme <span class="chev" aria-hidden="true">▾</span></button><div class="theme-menu" id="themeMenu"><p class="theme-h"><span class="tm">Theme · </span>Time of day</p><div class="tod" id="tod" role="radiogroup" aria-label="Time of day"><button role="radio" aria-checked="true" data-h="live"><b>Live</b><span>Dhaka time</span></button><button role="radio" aria-checked="false" data-h="9"><b>Morning</b><span>9 AM</span></button><button role="radio" aria-checked="false" data-h="12.5"><b>Midday</b><span>12:30 PM</span></button><button role="radio" aria-checked="false" data-h="15.5"><b>Afternoon</b><span>3:30 PM</span></button><button role="radio" aria-checked="false" data-h="17.6"><b>Sunset</b><span>5:36 PM</span></button><button role="radio" aria-checked="false" data-h="22"><b>Night</b><span>10 PM</span></button><button role="radio" aria-checked="false" data-h="0.5"><b>Midnight</b><span>12:30 AM</span></button><button role="radio" aria-checked="false" data-h="6"><b>Dawn</b><span>6 AM</span></button></div><p class="theme-h">City style</p><div class="tod sty" id="sty" role="radiogroup" aria-label="City style"><button role="radio" aria-checked="true" data-s="classic"><b>Classic</b><span>Sunny toy city</span></button><button role="radio" aria-checked="false" data-s="noir"><b>Noir</b><span>Dark &amp; gloomy</span></button></div><p class="theme-h">Weather</p><div class="wx" id="wx" role="radiogroup" aria-label="Weather"><button role="radio" aria-checked="true" data-wx="clear" aria-label="Clear weather"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="l">Clear</span></button><button role="radio" aria-checked="false" data-wx="cloudy" aria-label="Cloudy weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.2a3.8 3.8 0 0 0 .4-7.6 5.5 5.5 0 0 0-10.6 1.2A3.2 3.2 0 0 0 7 18.5z"/></svg><span class="l">Cloudy</span></button><button role="radio" aria-checked="false" data-wx="rain" aria-label="Rain weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14.5h10.2a3.6 3.6 0 0 0 .4-7.2 5.3 5.3 0 0 0-10.3 1.1A3 3 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/></svg><span class="l">Rain</span></button><button role="radio" aria-checked="false" data-wx="snow" aria-label="Snow weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/></svg><span class="l">Snow</span></button></div></div></div>
+  </nav>
+</header>
+
+<section class="intro" id="intro" aria-label="Introduction">
+  <button class="intro-x" id="introX" aria-label="Hide intro">✕</button>
+  <div class="eyebrow">UI/UX Designer · Portfolio</div>
+  <h1>Taiful Haque Anan</h1>
+  <p>I design SaaS platforms, web apps and mobile products. Welcome to my little city: every block here is a part of my story.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button class="cta" data-go="work">See my work</button>
+    <button class="cta alt" data-go="about">About me</button>
+  </div>
+</section>
+
+<button class="intro-pill" id="introPill" hidden>About Taiful</button>
+<div id="tags"></div>
+<div class="clock" id="clock"><span class="dot"></span><span id="clockTxt">Live in Dhaka</span></div>
+<div class="hint" id="hint"><span class="h-desk">Click a block to explore · scroll to zoom · drag to move</span><span class="h-touch">Tap a block · drag to move · pinch to zoom</span></div>
+
+<aside class="panel" id="panel" aria-labelledby="ptitle" aria-hidden="true">
+  <div class="phead">
+    <button class="ibtn" id="pback" aria-label="Back" hidden>←</button>
+    <span class="crumb" id="crumb"></span>
+    <button class="ibtn" id="pwide" aria-label="Expand panel" hidden>⤢</button>
+    <button class="ibtn" id="pclose" aria-label="Close and return to city">✕</button>
+  </div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
