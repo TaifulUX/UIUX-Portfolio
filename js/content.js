@@ -9,7 +9,7 @@
  *   parent: shows a Back button to this section
  *   html  : the panel content (HTML string)
  */
-const LINKS={be:'https://www.behance.net/anantaiful',li:'https://www.linkedin.com/in/taifulanan/',dr:'https://dribbble.com/taifanan',resume:resume.pdf,mail:'contact@taifulanan.com'};
+const LINKS={be:'https://www.behance.net/anantaiful',li:'https://www.linkedin.com/in/taifulanan/',dr:'https://dribbble.com/taifanan',resume:'resume.pdf',mail:'contact@taifulanan.com'};
 const btn=(href,t,alt)=>`<a class="cta${alt?' alt':''}" href="${href}" target="_blank" rel="noopener">${t}</a>`;
 
 /* ---------- content ---------- */
